@@ -1,0 +1,13 @@
+# Vigia do Andix: cutuca o servidor a cada 10 minutos para a nuvem grátis nunca dormir.
+name: Manter o servidor acordado
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  acordar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chamar o servidor
+        run: curl -fsS -m 120 https://andix-server.onrender.com/health && echo "servidor de pé"
